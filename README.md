@@ -18,8 +18,8 @@ https://notes.eatonphil.com/2023-05-25-raft.html
 ## Current Architecture
 Right now, the project establishes the basic node model and RPC entry point:
 
-- `Node` & `LogEntry`:** Holds persistent-style fields (`CurrentTerm`, `VotedFor`, `Log`, `CommitLength`) and volatile runtime state (`CurrentRole`, `CurrentLeader`, `VotesReceived`, `SentLength`, `AckedLength`).
-- RPC:** Defines `VoteRequestArgs` / `VoteResponseReply` and a stub `RequestVote` RPC method exposed over HTTP/RPC.
+- `Node` & `LogEntry`: Holds persistent-style fields (`CurrentTerm`, `VotedFor`, `Log`, `CommitLength`) and volatile runtime state (`CurrentRole`, `CurrentLeader`, `VotesReceived`, `SentLength`, `AckedLength`).
+- RPC: Defines `VoteRequestArgs` / `VoteResponseReply` and a stub `RequestVote` RPC method exposed over HTTP/RPC.
 - CLI Flags (`-id`, `-port`): Lets you start multiple node instances locally on different ports.
 
 ### Running a Node (Current State)
@@ -27,3 +27,13 @@ Start a node with custom ID and port (defaults to `-id 1 -port 8001`):
 
 ```bash
 go run . -id 1 -port 8001
+
+```
+Run multiple nodes:
+
+```bash
+go run . -id 1 -port 8001
+go run . -id 2 -port 8002
+go run . -id 3 -port 8003
+
+```
